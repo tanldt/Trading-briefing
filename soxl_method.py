@@ -35,7 +35,7 @@ PROFILES = {
 }
 LADDER_SIDEWAY = [-8, -11, -14, -17]
 LADDER_BEAR = [-10, -13, -16, -19]
-SELL_GAP_UP_MIN = 5.0          # gap up ≥5% -> đẩy 1/3 tổng share
+SELL_GAP_UP_MIN = 5.0          # gap up >5% -> đẩy 1/5 (chart lên) / 1/3 (xuống/consolidation), stop phần còn lại +5%
 TEN_DOLLAR_RULE_PCT = 5.0      # "luật 10 đồng" ≈ 5% khi giá ~200
 
 
@@ -325,14 +325,17 @@ def advise(a):
             else:
                 L.append("Ngày đầu chợ rớt: mua ít, giữ phần lớn 1/5 cho gap down thứ 2–3.")
         elif t["gap_open_pct"] >= SELL_GAP_UP_MIN:
-            L.append(f"HÔM NAY GAP UP {t['gap_open_pct']}%: ĐẨY 1/3 tổng số share tiền mới (giữ free share). "
-                     f"Đặt stop lô mua hôm trước ở giá gap ({t['open']}) để lấy nếu quay đầu.")
+            chart_up = ms.get("red_direction") == "lên" and a["price_vs_sma"]["sma50"] == "trên"
+            L.append(f"HÔM NAY GAP UP {t['gap_open_pct']}%: ĐẨY {'1/5' if chart_up else '1/3'} tổng số share mua thấp "
+                     f"({'chart đang lên' if chart_up else 'chart xuống/consolidation'}; giữ free share). "
+                     f"Stoploss phần còn lại ở +5% = {a['exits']['plus5_from_prev_close']} (downtrend gap up bị fill ngay).")
         else:
             if t["mo_cao_dong_thap"]:
                 L.append(f"Không gap down và đang mở cao đóng thấp ({t['open']} → {t['last']}): KHÔNG MUA hôm nay. "
                          f"Đóng dưới nửa ba đỏ hôm trước {a['exits']['half_bar_prev']} → ra tiền mới.")
             else:
-                L.append("Không gap: không mua tiền mới; chỉ quản lý lệnh cũ (thủ vốn/thủ lời).")
+                L.append("Không gap: không mua tiền mới; chỉ quản lý lệnh cũ (thủ vốn/thủ lời). "
+                         "No Gapup No Sell: ngày mở thấp đóng cao thì không bán dù tăng mạnh — chờ gap up hôm sau.")
         if t["below_sma50_now"] and a["price_vs_sma"]["sma50"] == "trên" and t["gap_open_pct"] > -5:
             L.append(f"Đang rớt xuống dưới SMA50 ({a['sma50']}) không gap → RA HẾT tiền mới; nó thường đi tiếp tới −2σ {a['bollinger20']['l2']}.")
         if a["newlow_streak"] >= 2 and t["low"] < a["prev_low"]:
@@ -345,7 +348,7 @@ def advise(a):
                  f"'Xuống 10 lên 5': mốc +5% = {a['exits']['plus5_from_prev_close']} là chỗ ra.")
         L.append("KHÔNG average up khi MACD xuống (= đu đỉnh).")
     else:
-        L.append(f"MACD lên: giữ free share 'bò lết'; average up chỉ với lô mới có stop; bán tiền mới khi gap up ≥5% ({a['exits']['plus5_from_prev_close']}) hoặc ra khỏi +2σ {a['bollinger20']['u2']}→+3σ {a['bollinger20']['u3']}.")
+        L.append(f"MACD lên: giữ free share 'bò lết'; average up chỉ với lô mới có stop; ngày tăng không gap thì không bán; gap up >5% ({a['exits']['plus5_from_prev_close']}) đẩy 1/5 hoặc ra khỏi +2σ {a['bollinger20']['u2']}→+3σ {a['bollinger20']['u3']}.")
         if ms.get("last_cross", {}) and ms["last_cross"]["type"] == "chéo lên" and ms["last_cross"]["days_ago"] <= 3 and a["price_vs_sma"]["sma50"] == "trên":
             L.append("MACD vừa chéo lên và giá trên SMA50 → điểm investor 'o lên 1/5' (vẫn thủ vốn).")
 
@@ -356,7 +359,7 @@ def advise(a):
     if g["gap_up_song"]:
         n = g["gap_up_song"][0]
         L.append(f"Gap up sống gần nhất phía dưới: {n['level']} ({n['date']}, {n['dist_pct']:+.1f}%) — vùng có thể bị kéo xuống fill; 'mọi gap đều phải fill'.")
-    L.append(f"Từ đỉnh 52 tuần {a['high_52w']} đang {a['drawdown_from_high_pct']}%. Investor: rớt ~27% vào 1/5 được; rớt 40–60% mới vào 1/5 kế; luôn còn 3/5–4/5 cash.")
+    L.append(f"Từ đỉnh 52 tuần {a['high_52w']} đang {a['drawdown_from_high_pct']}%. Investor: rớt ~27% vào 1/5 được; mục tiêu không bao giờ dùng 2/5–4/5 (4/5 = settled cash để stop & mua lại thấp hơn trong ngày).")
     return L
 
 
