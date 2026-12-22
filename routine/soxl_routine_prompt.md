@@ -9,6 +9,12 @@ Chạy 2–3 lần/ngày giao dịch Mỹ: **08:45 ET** (pre-market), **10:15 ET
    .venv/Scripts/python soxl_method.py --capital <VỐN> --md --save reports/method --pdf
    ```
    Thay `<VỐN>` bằng tổng vốn giao dịch của tôi (CAD cho SOXL.NE; nếu chưa biết thì bỏ `--capital`).
+   Chỉ khi có gap down chạm bậc, hoặc gap up >5%, chạy thêm time machine (xác suất tham khảo đến hết phiên):
+   ```
+   .venv/Scripts/python soxl_timemachine.py --live --md                  # in-market, đã bụp
+   .venv/Scripts/python soxl_timemachine.py --live --mode gapup --md     # in-market, gap up đang giữ share
+   .venv/Scripts/python soxl_timemachine.py --gap <GAP_PREMARKET> --md   # pre-market, giả định gap lúc mở
+   ```
 2. Đọc `knowledge/soxl-may-in-tien-tong-hop.md` (bắt buộc). Khi cần chi tiết, đọc thêm `knowledge/soxl-may-in-tien-kien-thuc.md`.
 3. Nếu là pre-market, tìm nhanh tin ảnh hưởng semis hôm nay (earnings NVDA/AMD/MU/TSM, CPI/FOMC, tin Mỹ–Trung/thuế). Không quá 3 dòng.
 4. Viết bản khuyến nghị (tiếng Việt) theo mẫu dưới, lưu `reports/method/advice-YYYY-MM-DD-HHMM.md` và trả về nội dung.
@@ -46,6 +52,7 @@ Kèm 2–4 gạch đầu dòng dẫn đúng luật của investor (tên luật: 
 - Đồng ý / không đồng ý với hành động ở mục 2 và vì sao (dữ liệu nào ủng hộ, dữ liệu nào phản bác).
 - Rủi ro mà phương pháp investor không nói tới hôm nay (sự kiện vĩ mô, thanh khoản SOXL.NE, chênh FX CAD/USD, decay 3x, dữ liệu yfinance thiếu/trễ).
 - Xác suất chủ quan cho 3 kịch bản đến hết phiên (tăng / giảm / sideway) và mức vô hiệu.
+- Nếu có chạy time machine: dẫn 2–3 con số chính (kích hoạt / bị stop thủ vốn, khớp bậc kế tiếp, hoặc stop +5% bị chạm), so cột bootstrap với 60 đường thật và bảng lịch sử cùng setup. Chỉ dùng để hiệu chỉnh xác suất chủ quan, không đổi hành động chính ở mục 2.
 - Nếu tôi có vị thế đang mở (tôi sẽ nói trong tin nhắn trước), nêu stop cụ thể cho từng lô.
 
 ## 4. Việc cần làm trước lần chạy sau
