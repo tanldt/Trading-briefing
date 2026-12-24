@@ -35,7 +35,7 @@ PROFILES = {
 }
 LADDER_SIDEWAY = [-8, -11, -14, -17]
 LADDER_BEAR = [-10, -13, -16, -19]
-SELL_GAP_UP_MIN = 5.0          # gap up ≥5% -> đẩy 1/3 tổng share
+SELL_GAP_UP_MIN = 5.0          # gap up >5% -> đẩy 1/5 (chart lên) / 1/3 (xuống/consolidation), stop phần còn lại +5%
 TEN_DOLLAR_RULE_PCT = 5.0      # "luật 10 đồng" ≈ 5% khi giá ~200
 
 
@@ -53,6 +53,88 @@ def fetch(ticker, period="450d", interval="1d", attempts=2, delay=45):
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
     return df.dropna()
+
+
+def rebuild_daily_from_intraday(ticker, period="730d", interval="1h"):
+    """Dựng lại bar daily (theo ngày ET) từ bar intraday. Trả DataFrame hoặc None."""
+    try:
+        intra = fetch(ticker, period=period, interval=interval, attempts=1)
+    except Exception:
+        return None
+    if intra is None or intra.empty:
+        return None
+    idx = intra.index.tz_convert(ET) if intra.index.tz is not None else intra.index
+    tmp = intra.copy()
+    tmp["_d"] = idx.date
+    g = tmp.groupby("_d").agg(Open=("Open", "first"), High=("High", "max"),
+                              Low=("Low", "min"), Close=("Close", "last"),
+                              Volume=("Volume", "sum"))
+    return g if not g.empty else None
+
+
+def repair_daily(ticker, daily, warnings):
+    """Vá bar daily hỏng của yfinance:
+      (a) bar phẳng O=H=L=C (thường kèm volume 0) — giá NAV thay vì giá giao dịch,
+      (b) bar "Open cũ" — giữ lại giá mở của phiên trước, nhận ra bằng Open ngoài [Low, High],
+      (c) phiên thiếu hẳn trong chuỗi daily.
+    Nguồn vá: bar 1h gộp lại theo ngày ET. SOXL.NE dính cả ba lỗi này thường xuyên;
+    SOXL US chủ yếu dính (b) ở các lần chạy ngay sau giờ mở cửa.
+    """
+    if daily is None or daily.empty:
+        return daily
+    o, h, l, c = daily["Open"], daily["High"], daily["Low"], daily["Close"]
+    flat = (o == h) & (h == l) & (l == c)
+    # "Open cũ": yfinance giữ lại giá mở của phiên trước → Open nằm ngoài [Low, High]
+    stale_open = (o > h) | (o < l)
+    bad = flat | stale_open
+    n_flat = int(flat.sum())
+    n_stale = int(stale_open.sum())
+
+    rb = rebuild_daily_from_intraday(ticker)
+    if rb is None or rb.empty:
+        if n_flat or n_stale:
+            warnings.append(f"{n_flat} bar phẳng (O=H=L=C), {n_stale} bar Open cũ — và KHÔNG dựng lại "
+                            f"được từ bar 1h: mức giá/SMA/BB/MACD của {ticker} không đáng tin")
+        return daily
+
+    tz = daily.index.tz
+    rows = {}
+    for ts, row in daily.iterrows():
+        rows[ts.date()] = [float(row["Open"]), float(row["High"]), float(row["Low"]),
+                           float(row["Close"]), float(row["Volume"])]
+    bad_dates = {ts.date() for ts, v in bad.items() if bool(v)}
+    first_day, last_day = min(rows), max(rows)
+
+    n_fixed = n_added = 0
+    for d, r in rb.iterrows():
+        if any(pd.isna(r[k]) for k in ("Open", "High", "Low", "Close")):
+            continue
+        new = [float(r["Open"]), float(r["High"]), float(r["Low"]),
+               float(r["Close"]), float(r["Volume"])]
+        if d in rows:
+            if d in bad_dates:
+                rows[d] = new
+                n_fixed += 1
+        elif first_day <= d <= last_day or d > last_day:
+            rows[d] = new
+            n_added += 1
+
+    if not (n_fixed or n_added):
+        return daily
+
+    idx = pd.to_datetime(sorted(rows))
+    if tz is not None:
+        idx = idx.tz_localize(tz)
+    out = pd.DataFrame([rows[d.date()] for d in idx], index=idx,
+                       columns=["Open", "High", "Low", "Close", "Volume"])
+    bits = []
+    if n_fixed:
+        bits.append(f"{n_fixed} bar hỏng (phẳng O=H=L=C / Open cũ)")
+    if n_added:
+        bits.append(f"{n_added} phiên thiếu")
+    warnings.append("Đã vá dữ liệu yfinance từ bar 1h: " + ", ".join(bits)
+                    + f" (gần nhất {max(rows)})")
+    return out
 
 
 def session_mode(now_et):
@@ -182,6 +264,7 @@ def analyze(ticker, capital, now_et):
     if daily.empty or len(daily) < 60:
         out["warnings"].append("Không đủ dữ liệu")
         return out
+    daily = repair_daily(ticker, daily, out["warnings"])
 
     # cắt tại consolidation/split chưa điều chỉnh (giống các script cũ)
     jumps = daily["Close"].pct_change().abs() > prof["gap_cut"]
@@ -325,14 +408,17 @@ def advise(a):
             else:
                 L.append("Ngày đầu chợ rớt: mua ít, giữ phần lớn 1/5 cho gap down thứ 2–3.")
         elif t["gap_open_pct"] >= SELL_GAP_UP_MIN:
-            L.append(f"HÔM NAY GAP UP {t['gap_open_pct']}%: ĐẨY 1/3 tổng số share tiền mới (giữ free share). "
-                     f"Đặt stop lô mua hôm trước ở giá gap ({t['open']}) để lấy nếu quay đầu.")
+            chart_up = ms.get("red_direction") == "lên" and a["price_vs_sma"]["sma50"] == "trên"
+            L.append(f"HÔM NAY GAP UP {t['gap_open_pct']}%: ĐẨY {'1/5' if chart_up else '1/3'} tổng số share mua thấp "
+                     f"({'chart đang lên' if chart_up else 'chart xuống/consolidation'}; giữ free share). "
+                     f"Stoploss phần còn lại ở +5% = {a['exits']['plus5_from_prev_close']} (downtrend gap up bị fill ngay).")
         else:
             if t["mo_cao_dong_thap"]:
                 L.append(f"Không gap down và đang mở cao đóng thấp ({t['open']} → {t['last']}): KHÔNG MUA hôm nay. "
                          f"Đóng dưới nửa ba đỏ hôm trước {a['exits']['half_bar_prev']} → ra tiền mới.")
             else:
-                L.append("Không gap: không mua tiền mới; chỉ quản lý lệnh cũ (thủ vốn/thủ lời).")
+                L.append("Không gap: không mua tiền mới; chỉ quản lý lệnh cũ (thủ vốn/thủ lời). "
+                         "No Gapup No Sell: ngày mở thấp đóng cao thì không bán dù tăng mạnh — chờ gap up hôm sau.")
         if t["below_sma50_now"] and a["price_vs_sma"]["sma50"] == "trên" and t["gap_open_pct"] > -5:
             L.append(f"Đang rớt xuống dưới SMA50 ({a['sma50']}) không gap → RA HẾT tiền mới; nó thường đi tiếp tới −2σ {a['bollinger20']['l2']}.")
         if a["newlow_streak"] >= 2 and t["low"] < a["prev_low"]:
@@ -345,7 +431,7 @@ def advise(a):
                  f"'Xuống 10 lên 5': mốc +5% = {a['exits']['plus5_from_prev_close']} là chỗ ra.")
         L.append("KHÔNG average up khi MACD xuống (= đu đỉnh).")
     else:
-        L.append(f"MACD lên: giữ free share 'bò lết'; average up chỉ với lô mới có stop; bán tiền mới khi gap up ≥5% ({a['exits']['plus5_from_prev_close']}) hoặc ra khỏi +2σ {a['bollinger20']['u2']}→+3σ {a['bollinger20']['u3']}.")
+        L.append(f"MACD lên: giữ free share 'bò lết'; average up chỉ với lô mới có stop; ngày tăng không gap thì không bán; gap up >5% ({a['exits']['plus5_from_prev_close']}) đẩy 1/5 hoặc ra khỏi +2σ {a['bollinger20']['u2']}→+3σ {a['bollinger20']['u3']}.")
         if ms.get("last_cross", {}) and ms["last_cross"]["type"] == "chéo lên" and ms["last_cross"]["days_ago"] <= 3 and a["price_vs_sma"]["sma50"] == "trên":
             L.append("MACD vừa chéo lên và giá trên SMA50 → điểm investor 'o lên 1/5' (vẫn thủ vốn).")
 
@@ -356,7 +442,7 @@ def advise(a):
     if g["gap_up_song"]:
         n = g["gap_up_song"][0]
         L.append(f"Gap up sống gần nhất phía dưới: {n['level']} ({n['date']}, {n['dist_pct']:+.1f}%) — vùng có thể bị kéo xuống fill; 'mọi gap đều phải fill'.")
-    L.append(f"Từ đỉnh 52 tuần {a['high_52w']} đang {a['drawdown_from_high_pct']}%. Investor: rớt ~27% vào 1/5 được; rớt 40–60% mới vào 1/5 kế; luôn còn 3/5–4/5 cash.")
+    L.append(f"Từ đỉnh 52 tuần {a['high_52w']} đang {a['drawdown_from_high_pct']}%. Investor: rớt ~27% vào 1/5 được; mục tiêu không bao giờ dùng 2/5–4/5 (4/5 = settled cash để stop & mua lại thấp hơn trong ngày).")
     return L
 
 

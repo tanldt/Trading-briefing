@@ -1,8 +1,26 @@
-# "Máy in tiền SOXL" — Kiến thức tổng hợp từ 27 video YouTube
+# "Máy in tiền SOXL" — Kiến thức tổng hợp từ 28 video YouTube + 3 slide luật
 
-Nguồn: 27 transcript trong `YoutubeCC/` (tactiq), kênh YouTube của một investor gốc Việt tại Mỹ, điều hành group Facebook **"Mình muốn có tiền khi về hưu"** (kèm group chat Messenger, Discord phụ). Video trải từ 08/2023 → 25/09/2026, gần như chỉ nói về **SOXL** (ETF đòn bẩy 3x của SOXX / semiconductor). Tài liệu này tổng hợp lại toàn bộ hệ thống giao dịch của ông theo chủ đề, không theo từng video.
+Nguồn: 27 transcript trong `YoutubeCC/` (tactiq) + thư mục `YoutubeCC/20261004/` (video uOhwaDUQoFk "Never Average Down" + 3 slide luật chính thức: *Never Average Down With SOXL*, *How To Buy Gapdown*, *How To Sell Gapup*). Kênh YouTube của một investor gốc Việt tại Mỹ, điều hành group Facebook **"Mình muốn có tiền khi về hưu"** (kèm group chat Messenger, Discord phụ). Video trải từ 08/2023 → ~10/2026, gần như chỉ nói về **SOXL** (ETF đòn bẩy 3x của SOXX / semiconductor). Tài liệu này tổng hợp lại toàn bộ hệ thống giao dịch của ông theo chủ đề, không theo từng video.
 
 > Lưu ý: đây là kiến thức của một nhà đầu tư cá nhân, không phải khuyến nghị đầu tư. Các mức giá trong tài liệu là giá SOXL niêm yết Mỹ (USD). SOXL.NE (CAD) phải quy đổi/tính riêng theo chart của nó.
+
+> **Thứ tự ưu tiên nguồn:** 3 slide luật (04/10/2026) là bản viết tay chính thức của tác giả → **ưu tiên hơn** lời nói trong video cũ khi hai bên khác nhau. Các chỗ đã bị ghi đè được đánh dấu **⚠️ CẬP NHẬT 04/10/2026** và tóm tắt ở mục 0.
+
+---
+
+## 0. Cập nhật 04/10/2026 — xung đột với kiến thức cũ
+
+| # | Chủ đề | Kiến thức CŨ (video) | Kiến thức MỚI (slide 04/10/2026) — **áp dụng** | Mục |
+|---|---|---|---|---|
+| C1 | **Tỷ lệ bán khi gap up** | Gap up ≥5% → luôn bán **1/3 tổng share**. MACD vượt zero đi lên → **chỉ giữ, không bán** (trừ khi mở gap up vượt +3σ). | Gap up **>5%** → **chart đang lên: bán 1/5** số share mua thấp; **chart đang xuống/consolidation: bán 1/3**; và **đặt stoploss tất cả (phần còn lại) ở mức 5%** vì trong downtrend gap up bị fill ngay. | §6 |
+| C2 | **Bán ngày tăng không gap** | Luật $10, "xuống 10 lên 5 – lên 5 là ra", "cuối ngày thủ vốn = thủ lời" → có bán trong ngày tăng không gap. | **"No Gapup No Sell"**: ngày *mở thấp đóng cao* (uptrend) **không bán dù +10% trong ngày** — sẽ có gap up hôm sau. Bán ngày đó = mất gap up. → Luật $10 / lên-5-là-ra **chỉ còn áp dụng khi MACD xuống / downtrend** cho lô vừa bụp gap down. | §5.2, §6 |
+| C3 | **Dùng 2/5–4/5 vốn** | 1/5 thứ nhì vào khi rớt thêm ≥20% hoặc lô cũ đã lời; rớt 40%/60% vào tiếp 1/5; 3/5–4/5 để "lụm" khi rớt 40–60%. | **Mục tiêu là KHÔNG BAO GIỜ phải dùng 2/5, 3/5, 4/5.** Tác giả "chưa bao giờ phải dùng 2/5 mà vẫn 26%/năm". **4/5 là để có settled cash** cho stoploss rồi mua lại thấp hơn trong cùng ngày. Ngoại lệ duy nhất được nêu: bị kẹt lô cao → dùng 1/5 thứ nhì để bụp-đẩy (§10). | §4.2, §9 |
+| C4 | **Gap down chưa đủ 4 bậc** | "Không mua hết trong ngày thì hôm sau mua tiếp phần còn lại cũng được." | Gap down chỉ tới −13% (mua 2 bậc) → **KHÔNG mua 20k còn lại trong ngày**; hôm sau **tính lại bậc từ đóng cửa mới**, chỉ mua khi lại có gap down → mua được thấp hơn. Không đuổi theo phần còn lại. | §4.2 |
+| C5 | **Gỡ lô kẹt — cỡ lệnh & bán** | Bụp **cùng số share** với lô kẹt; đẩy khi lời 1–5$; ví dụ kẹt 100 @217 → ~80. | Bụp **cùng số tiền** (1/5 thứ nhì, vd 25k) → giá càng thấp mua càng **nhiều share** (160 → 200 → 270); **bán hết lô tiền mới ở gap up** (không chia 1/3) để đưa tiền mặt về. Ví dụ chính thức: kẹt 100 @250 → vốn thực **$18/share** sau 3 vòng. | §10 |
+| C6 | **Offset thủ vốn** | +2–5 cent (giá thấp) / +10–30 cent (giá >150). | Slide dùng **giá mua + $0.10** (ở giá ~130–140). Không mâu thuẫn hẳn — dùng +0.10 làm mặc định ở vùng giá hiện tại. | §5.1 |
+| C7 | **Khi gap down xuyên −17%** | "Mua xong 1/5 vẫn rớt → tắt máy." | Giữ "dừng mua trong ngày dù −30%", **thêm**: khi đã xuyên −17% thì **đặt lệnh bán các lô −8/−11/−14%** (ra ở giá mua khi hồi) — "gap down 10 vẫn lên 5", lố 11/14% thường hồi về 8–9% trước khi rớt tiếp. Đừng để kẹt nguyên 1/5 ở giá cao, đừng nghĩ gap sẽ fill trong ngày. | §5.1 |
+
+Các điểm **khẳng định lại** (không đổi): bậc 1/4 của 1/5 tại −8/−11/−14/−17%; mua theo **số tiền**, không theo số share; không gap down không mua; không average down / DCA; chỉ trade 9:30–16:00 ET; SOXL decay mỗi ngày kể cả đi ngang; "26% có sẵn dù chợ lên hay xuống".
 
 ---
 
@@ -33,6 +51,8 @@ Nguồn: 27 transcript trong `YoutubeCC/` (tactiq), kênh YouTube của một in
 - **Nổi tiếng gap 3 lần**: thường có 3 gap up liên tiếp trong nhịp tăng và 3 gap down trong nhịp giảm. Cả chục gap down cho 3 gap up.
 - **Mỗi tháng luôn có ≥1 ngày gap down 10–18%** để bụp. Mỗi năm ≥50 gap up và ≥50 gap down.
 - **Mọi gap đều phải được fill** ("all gaps must be filled, just a matter of time"). Gap down để đụng gap up, gap up để đụng gap down.
+- **Tốc độ fill theo trend** (slide 04/10/2026): **downtrend → gap up bị fill ngay**; **uptrend → gap down bị fill ngay**. Vì vậy bán gap up trong downtrend phải nhanh + có stop, còn mua gap down trong uptrend gần như chắc lời.
+- **Decay**: "SOXL loses value every day even if staying flat" → không bao giờ nên bị kẹt ở giá cao nếu theo đúng luật.
 - **Chỉ mua bán trong giờ chính** 9:30–16:00 ET. Không mua after-hours (ông từng lỗ nặng vì mua AH).
 - **Mutual fund** vào lệnh tại các mốc 50 ngày/200 ngày → những ngày đó volume rất cao.
 - **Toán 1/5**: Chỉ cần 5 lần × lời 20% trên 1/5 vốn = 20%/năm trên tổng vốn. Với tài khoản 2M: 1/5 = 400k; mua ở 109 được ~3,670 share; về lại 284 → +1M.
@@ -73,12 +93,16 @@ Nguồn: 27 transcript trong `YoutubeCC/` (tactiq), kênh YouTube của một in
 8. Khi **MACD đang đi xuống** → chỉ mua gap down, và mọi lô mua đều phải có stop.
 9. **Ngày đầu tiên** cả chợ rớt → mua ít (ví dụ 2000 thay vì 7000 share). Chờ **3 ngày đỏ / ngày gap down thứ 3** rồi bụp mạnh. Sau 3–4 ngày đỏ thường có 1–2 ngày hồi.
 10. Khi giá **đụng lại 50 ngày từ trên xuống** → ngừng mua bất kể rớt bao nhiêu, cho tới khi đóng lại trên 50 ngày.
-11. Không mua "vì rẻ". Từ đỉnh rớt 27% vào 1/5 được; rớt 40%/60% vào tiếp 1/5 nữa. Không bao giờ vào hết.
+11. Không mua "vì rẻ". Từ đỉnh rớt 27% vào 1/5 được; ~~rớt 40%/60% vào tiếp 1/5 nữa~~ (⚠️ CẬP NHẬT 04/10/2026: mục tiêu là không bao giờ cần 2/5 — xem 4.2). Không bao giờ vào hết.
+12. **"NO gapdown NO Buy"** (slide): mở cao đóng thấp là downtrend. **Không average down trừ khi đó là gap down −8/−11/−14/−17%.**
+13. **Gap down >17%** → đã có đủ 4 lệnh, **dừng mua trong ngày dù nó rớt tới −30%**.
 
 ### 4.2 Cỡ lệnh
 - **1/5 tổng vốn** là "all in" của tác giả cho một đợt gap down. Chia thành **1/4 của 1/5** cho mỗi bậc (−8, −11, −14, −17). Ví dụ vốn 5,000 → tối đa 1,000 → 250 mỗi bậc.
-- Nếu không mua hết được trong ngày, hôm sau mua tiếp phần còn lại cũng được.
-- **1/5 thứ nhì** chỉ vào khi (a) giá rớt thêm ≥20% dưới mức 1/5 đầu, hoặc (b) các lô −18/−15/−12/−9 đã có lời và đã thủ vốn. Còn 3/5–4/5 để "lụm" nếu rớt 40–60%.
+- **Ví dụ chính thức (slide):** vốn 200k → mỗi ngày tối đa 40k. Đóng cửa 150 → 10k @150×0.92 = **138.00**; 10k @150×0.89 = **133.50**; 10k @150×0.86 = **129.00**; 10k @150×0.83 = **124.50**.
+- **Đặt lệnh theo số tiền ($), không theo số share**: "DO NOT BUY SHARES if you don't know how to do math" — đặt theo share dễ mua lố 40k. Theo $ thì bậc thấp tự nhiên mua được nhiều share hơn.
+- ⚠️ CẬP NHẬT 04/10/2026 — ~~Nếu không mua hết được trong ngày, hôm sau mua tiếp phần còn lại cũng được.~~ → Gap down chỉ tới −13% (mua 2 bậc = 20k) thì **không mua 20k còn lại**; hôm sau **bắt đầu lại quy trình** với bậc tính từ đóng cửa mới. Nếu hôm sau lại gap down 13% thì 20k được mua ở giá thấp hơn hôm trước (dù lô −8/−11 hôm trước đang kẹt). "Chỉ mua 1/5 cho mỗi gap down." *(Slide không nói rõ hôm sau được dùng nguyên 40k mới hay chỉ 20k còn lại; ví dụ của tác giả là 20k → mặc định coi như dùng phần còn lại của 1/5.)*
+- ⚠️ CẬP NHẬT 04/10/2026 — ~~**1/5 thứ nhì** chỉ vào khi (a) giá rớt thêm ≥20% dưới mức 1/5 đầu, hoặc (b) các lô −18/−15/−12/−9 đã có lời và đã thủ vốn. Còn 3/5–4/5 để "lụm" nếu rớt 40–60%.~~ → **"The Goal is never have to use the 2/5, 3/5, 4/5."** Tác giả chưa bao giờ phải dùng 2/5 mà vẫn 26%/năm. **4/5 là tiền để stoploss rồi mua lại thấp hơn trong cùng ngày mà không hết settled cash** (tránh vi phạm good-faith/settlement). Chỉ khi đã bị kẹt lô cao mới dùng 1/5 thứ nhì để bụp-đẩy gỡ (mục 10).
 - Mua bậc thấp **nhiều share hơn** bậc cao (ví dụ 500 ở −8, 750 và 1000 ở −11).
 - Cùng số tiền, mua ở 30 được nhiều share hơn ở 40 → phải "làm toán" theo số tiền, không theo số share.
 - Tài khoản lớn (~2M): 1/5 = 400k. Tài khoản nhỏ 55k ("thằng nhóc"): 1/5 ≈ 11k.
@@ -98,12 +122,18 @@ Nguồn: 27 transcript trong `YoutubeCC/` (tactiq), kênh YouTube của một in
 - **MACD đang lên (nhất là trên zero line) → chỉ thủ vốn, KHÔNG thủ lời** (25/09/2026). Bụp gap down, đặt stop tại giá mua; bị stop thì bụp lại ở giá thấp hơn → dần mua được giá thấp nhất. Cần còn nhiều "1/4 của 1/5" để bụp lại.
 - Trong uptrend, mua gap down 5–8% **không thủ vốn cũng vẫn lời** vì chart đi lên sẽ fill gap down rất nhanh.
 - Mua xong 1/5 mà vẫn rớt → **tắt máy**, không đụng 4/5 còn lại (có ngày rớt 30%). "Không bao giờ mua được −17% mà nó không bật lên −11% cho mình đi ra cả hai lô."
+- **"Protect your buys"** (slide 04/10/2026, ⚠️ bổ sung):
+  - "SOXL gap down 10 vẫn lên 5" → lố qua −11% hay −14% thường **hồi về −8/−9%** trước khi rớt tiếp.
+  - Khi đã xuyên **−17%** → **phải đặt lệnh bán các lô mua ở −8/−11/−14%** (ra ở giá mua khi hồi).
+  - Đặt alert; giá vượt lại giá mua → **stoploss = giá mua + $0.10**. Ví dụ vượt 138 → stop 138.10; lô 133.50 → stop 133.60 *(slide ghi "135.6" — có vẻ gõ nhầm)*.
+  - Đừng để kẹt nguyên 1/5 (40k) ở giá cao. Đừng FOMO giữ share vì nghĩ gap sẽ fill trong ngày — có thể hôm sau rớt thêm.
 
 ### 5.2 Thủ lời (trailing)
 - Khi lời ≥2$ → đẩy stop lên "cao" để lấy lời. Ví dụ mua 115.87: stop 116 → 116.27 → 116.88 → khi lên 118.70 đặt 118.40.
 - **Cuối ngày thủ vốn = thủ lời**: cuối phiên giá "bập bình" quanh mức lời → cho nó đi (bán).
 - **Luật 10 đồng ($10 rule, ≈5% khi giá ~200)**: khi **MACD đang xuống** ("giật tiền"), mua gap down xong: lời 10$ → stop loss tại +10.30; lên 11 → dời 10.x; lên 12 → dời 11… "Ăn được 10 đồng thì ăn, ăn hơn thì cho ăn nữa." Có free share thì không cần vội lấy 10$.
 - **Xuống 10 lên 5**: trong downtrend, SOXL rớt 10% rồi chỉ hồi 5% (một nửa). Mua ở đáy gap down −10, **lên 5 là phải ra**. Ngược lại uptrend là "lên 10 xuống 5". Break "xuống 10 lên 5" chỉ khi đóng trên đỉnh nhịp trước và lấy lại 50 ngày.
+- ⚠️ CẬP NHẬT 04/10/2026 (xung đột C2): luật $10 / "lên 5 là ra" / "cuối ngày thủ lời" **chỉ dùng khi MACD xuống / downtrend**. Trong **uptrend (mở thấp đóng cao)** áp dụng **"No Gapup No Sell"** — không bán ngày tăng không gap, dù +10%.
 - Thấy lời, ra **từ từ** không bán tống bán tháo; nhưng khi đã đạt mục tiêu tháng/năm thì thủ ngay và happy.
 
 ### 5.3 Ví dụ bán cao mua thấp cùng lô
@@ -114,14 +144,20 @@ Nguồn: 27 transcript trong `YoutubeCC/` (tactiq), kênh YouTube của một in
 
 ## 6. Luật BÁN ("đẩy gap up")
 
-1. **Bán khi gap up ≥5%**, chỉ bán **tiền mới** (share mua trong đợt gap down). Free share để yên.
-2. SOXL gap up 3 lần → mỗi gap up bán **1/3 của TỔNG số share đang có** (không phải 1/3 của lô đầu). 2/3 còn lại chia 3 bán tiếp → không bao giờ hết share. Ví dụ 4/2026: từ 39.52 lên 94.68 trong 12 ngày xanh; ai bán hết ở +10% (70$) mất phần còn lại.
+0. **"No Gapup No Sell"** (slide 04/10/2026): mở thấp đóng cao = uptrend → sẽ có gap up. **Không bán khi không có gap up, dù trong ngày +10%** — giống như mở cao đóng thấp −10% thì không mua. "Phần lớn mọi người mất cơ hội bán gap up hôm sau vì chốt lời ngày tăng không gap."
+1. **Bán khi gap up >5%**, chỉ bán **tiền mới** (share mua trong đợt gap down). Free share để yên.
+2. ⚠️ CẬP NHẬT 04/10/2026 (xung đột C1) — **tỷ lệ bán tuỳ chart**:
+   - **Chart đang lên** → bán **1/5** tổng số share mua thấp.
+   - **Chart đang xuống hoặc consolidation** → bán **1/3**.
+   - **Đặt stoploss cho tất cả phần còn lại ở mức 5%** (mức gap up +5%), vì downtrend thì gap up bị fill ngay. "Disciplined and Patient. There's no bad profit."
+   - *Cũ:* ~~luôn bán 1/3 của TỔNG số share mỗi gap up~~. Ý "chia tiếp phần còn lại, không bao giờ hết share" vẫn giữ (tính trên TỔNG share đang có, không phải lô đầu). Ví dụ 4/2026: từ 39.52 lên 94.68 trong 12 ngày xanh; ai bán hết ở +10% (70$) mất phần còn lại.
+   - *Diễn giải "stoploss all at 5%"*: slide không nói rõ; cách đọc hợp lý nhất là stop phần còn lại ở giá = đóng cửa hôm trước × 1.05 (đáy của gap up 5%). Cần xác nhận thêm từ video sau.
 3. **Không bao giờ bán hết khi mua được giá thấp** ("never sell all when you buy low") vì không có gap down để mua lại.
 4. Khi **mở cao đóng thấp không gap** sau chuỗi tăng → đi ra tiền mới. Khi đóng **dưới nửa ba đỏ** → đi ra.
 5. Đụng lại **50 ngày từ dưới lên mà không vượt** → ra hết tiền mới.
 6. **Free share** chỉ bán khi: giá vượt ra ngoài +2σ tới +3σ rồi có nến búa ngược/mở cao đóng thấp; hoặc khi giá về đúng giá mua free share cao (ví dụ 147) trong downtrend.
 7. Bán rồi mà giá rớt về đụng gap up vừa tạo → **mua lại** (ông từng bán 59 không mua lại 58.72 và mất nhịp).
-8. **MACD vượt zero line đi lên → chỉ giữ, không bán** (25/09/2026). Muốn "bán" thì phải **average up** để có thêm share, lô mới chỉ thủ vốn: có 1000 share mua thêm 1000, nếu stop không bị đụng thì ăn trọn 2000 share.
+8. **MACD vượt zero line đi lên → chỉ giữ, không bán** (25/09/2026). ⚠️ CẬP NHẬT 04/10/2026: slide cho phép **bán 1/5** khi gap up >5% lúc chart đang lên → hiểu là: ngày không gap thì giữ hoàn toàn; ngày gap up >5% thì bán nhẹ 1/5 (không phải 1/3), phần còn lại giữ "bò lết" với stop 5%. Muốn "bán" thì phải **average up** để có thêm share, lô mới chỉ thủ vốn: có 1000 share mua thêm 1000, nếu stop không bị đụng thì ăn trọn 2000 share.
 9. Khi giá **mon men +2σ**: giữ; ngày **mở cửa gap up vượt +3σ** là ngày đi ra. "Đẩy 3σ, mua lại 2σ" (bụp lại thấp hơn giá đẩy vài $, vẫn thủ vốn).
 10. Không bán lô kẹt khi nó vừa về huề vốn: "chart đã lên để cho mình huề vốn từ dưới đáy lên là nó đi luôn". Tuần 21–25/09/2026 nhiều người bán huề vốn 132–135 rồi mất nhịp.
 11. Hôm rớt mạnh thì hôm sau thường gap up → đặt stop limit của lô mua hôm trước ở giá gap up để "cho nó ăn nếu lên tiếp, không thì lấy tại gap".
@@ -208,13 +244,29 @@ Nguồn: 27 transcript trong `YoutubeCC/` (tactiq), kênh YouTube của một in
 
 ## 10. Bài "đu đỉnh" (cách gỡ khi đã kẹt giá cao)
 
+**Slide chính thức 04/10/2026 — "Never Average Down With SOXL / If Got Stuck at High Prices, Do Not DCA"** (video uOhwaDUQoFk):
+- Dùng **tiền mới** bụp gap down, **bán gap up**, đưa tiền mặt về tài khoản → kéo giá vốn lô kẹt xuống. Không mua thấp hơn rồi giữ để hạ giá trung bình.
+- Lý do: lô càng thấp thì càng phải tăng nhiều % mới về lại giá kẹt; còn tiền mặt lời thì "đổ đầy portfolio" và biến lô kẹt thành free share.
+- **Ví dụ chính thức** (lô kẹt 100 share @250 = 25k từ 30/6; mỗi vòng dùng **cùng 25k** = 1/5 thứ nhì):
+
+| Vòng | Bụp gap down | Share (25k/giá) | Đẩy gap up | Tiền mặt | Vốn thực lô 100 @250 |
+|---|---|---|---|---|---|
+| 0 | — | — | — | — | 25.0k (250/share) |
+| 1 | 7/7 @155 | 160 | 7/9 @190 (close 192, high 204) | +5.6k | 19.4k |
+| 2 | 7/17 @120 | 200 | 7/21 @150 (gap up 155) | +6.0k | 13.4k (134/share) |
+| 3 | 7/29 @92 | 270 | 8/4 @135 (có thể 139) | +11.6k | **1.8k (18/share)** |
+
+  → Lô 100 @250 coi như free; giá hiện tại ~160. Khi nó về lại 250 thì đã lời 2–3 lần lô đó.
+- ⚠️ CẬP NHẬT 04/10/2026 (xung đột C5): bụp **cùng số tiền**, không phải cùng số share; trong ví dụ, mỗi vòng **bán hết lô tiền mới** ở gap up (không chia 1/3/1/5) vì mục đích là rút tiền mặt kéo vốn lô kẹt.
+
+Quy trình (tổng hợp cũ + mới):
 1. Không bán lỗ lô cao; **kệ nó**.
-2. Mỗi gap down bụp **cùng số share** lô đang kẹt (ví dụ 20–50 share) bằng tiền mới, thủ vốn ngay, lời 1–5$ là đẩy.
+2. Mỗi gap down bụp bằng tiền mới — ⚠️ ~~**cùng số share** lô đang kẹt (ví dụ 20–50 share)~~ → **cùng số tiền** (1/5 thứ nhì) — thủ vốn ngay, đẩy ở gap up.
 3. Mỗi $ lời trên tiền mới "kéo" giá vốn lô kẹt xuống tương ứng (kẹt 135, lời 14 → vốn thực 121…).
 4. Không có gap down thì đặt bán lô kẹt tại resistance gần (ví dụ 120.60) mỗi ngày.
 5. Điều kiện: **phải còn cash**. "Không còn một đồng thì không nói gì được."
 6. **Không DCA, không average down rồi giữ** ("DCA cái chó gì"). Khác biệt: dùng **1/5 thứ nhì** bụp gap down rồi **đẩy** gap up, lấy 10–20$ tiền tươi để kéo lô kẹt xuống — không phải bụp rồi giữ để "chết chung".
-7. Ví dụ số (25/09/2026): kẹt 100 share @217 → bụp 100 @165, đẩy 192 (+25) → vốn thực ~192; bụp 120 @135, đẩy 160 (+25 × 120 share) → vốn thực còn ~16x; bụp 200 @91.99, đẩy 140 (+48 × 200 ≈ 96$/share của lô 100) → vốn thực lô 217 chỉ còn ~80. Giá thấp mua được nhiều share hơn nên mỗi vòng kéo mạnh hơn → lô kẹt dần thành free share.
+7. Ví dụ số cũ (25/09/2026, cùng ý với slide mới): kẹt 100 share @217 → bụp 100 @165, đẩy 192 (+25) → vốn thực ~192; bụp 120 @135, đẩy 160 (+25 × 120 share) → vốn thực còn ~16x; bụp 200 @91.99, đẩy 140 (+48 × 200 ≈ 96$/share của lô 100) → vốn thực lô 217 chỉ còn ~80. Giá thấp mua được nhiều share hơn nên mỗi vòng kéo mạnh hơn → lô kẹt dần thành free share.
 8. Tự hỏi "tại sao tôi mua ở đây?": nếu không có gap down ở mức đó (vd 155, 280) là mua láo. Ví dụ đỉnh: gap down open 242 lên 274 — ai bụp 242 thủ lời 20$ là ăn.
 
 ---
@@ -245,6 +297,7 @@ Nguồn: 27 transcript trong `YoutubeCC/` (tactiq), kênh YouTube của một in
 | 01/08/2026 (EN) | 302 → 114.72 (−62%); portfolio +15–45%; $10 rule = stop loss +0.30; gaps phải fill: 157.50, 192.26, 266.71, 377; đóng trên 128/135.47 = uptrend. |
 | 29/08/2026 | Đóng 111.34 (−63% từ 302, YTD vẫn >100%); gap down còn 151, 123; gap up 91.99; 200d ~107, −2σ ~105; tài khoản +21% YTD, nhóc +35%. |
 | 25/09/2026 | Video "Đổi tính để đổi đời". Đóng thứ Năm ~151, thứ Sáu gap up tới 153.90 (≈ +2σ 154). Gap down 151 đã fill trong tuần; người kẹt 155 chờ 170–180. 200d ~101; MACD toé lên vượt zero, giá trên 50d & 200d. Tài khoản lớn giữ 1,000 share @132 (lô thấp nhất), đẩy 150–152 và bụp lại; nhóc 120 share avg 137 (lô 144, 138), mỗi lần đẩy ~20 share. Bụp gap down 24/09 chỉ thủ vốn. Mục tiêu: SOXL có thể về lại 350; ngành bán dẫn (NVDA, AMD, KLAC, Lam Research, memory, analog, Marvell, AVGO) "đang trên đường trở lại". |
+| ~04/10/2026 | Video "Never Average Down" + 3 slide luật. SOXL ~**160**. Nhịp gap tháng 7–8/2026 theo slide: 7/7 gap down 155 → 7/9 gap up 192 (high 204) → 7/17 gap down 120 → 7/21 gap up 150–155 → 7/29 gap down 92 → 8/4 gap up 135–139. *(Nhật ký cũ ghi low 91.99 ngày 31/07 — lệch ngày với "7/29 @92" của slide; mức giá khớp.)* |
 
 ---
 
@@ -254,9 +307,9 @@ Mỗi sáng bản briefing nên có thêm:
 1. **Bậc gap down** từ đóng cửa hôm trước: −8/−11/−14/−17% (hoặc −10/−13/−16/−19% nếu regime bear). Cỡ lệnh: 1/4 của 1/5 vốn mỗi bậc.
 2. **Danh sách gap sống** (up & down) trên SOXL US và SOXL.NE, mức nào gần nhất.
 3. **Regime**: vị trí so với SMA50/SMA200; giá đang "mon men" −2σ hay +2σ; MACD (đỏ) đang lên/xuống/chéo.
-4. **Mốc thủ lời**: nửa ba đỏ hôm trước = (O+C)/2; mức +5% ("lên 5"); mức +$10 tương đương (~5%).
-5. **Cờ cảnh báo**: "mở cao đóng thấp không gap" → không mua; đóng dưới 50d không gap → ra tiền mới; nu lô liên tục → chờ bật rồi mua market.
-6. **Nhắc kỷ luật**: chỉ mua gap down, thủ vốn +2–30 cent ngay khi vượt giá mua, bán 1/3 mỗi gap up ≥5%, giữ free share.
+4. **Mốc thủ lời**: nửa ba đỏ hôm trước = (O+C)/2; mức +5% ("lên 5" = mức gap up tối thiểu và mức stoploss phần còn lại sau khi đẩy); mức +$10 tương đương (~5%, chỉ khi MACD xuống).
+5. **Cờ cảnh báo**: "mở cao đóng thấp không gap" → không mua; đóng dưới 50d không gap → ra tiền mới; nu lô liên tục → chờ bật rồi mua market; ngày tăng không gap → **không bán** (No Gapup No Sell).
+6. **Nhắc kỷ luật**: chỉ mua gap down (đặt lệnh theo $), thủ vốn giá mua +$0.10 ngay khi vượt giá mua; gap down xuyên −17% → dừng mua, đặt bán các lô −8/−11/−14 ở giá mua; gap up >5% → bán **1/5 (chart lên) / 1/3 (chart xuống/consolidation)** + stop phần còn lại ở +5%; giữ free share; không đụng 2/5–4/5.
 
 ---
 
@@ -322,3 +375,4 @@ Mỗi sáng bản briefing nên có thêm:
 | hxGCAMoBq4E | SOXL PORTFOLIO 8/29/2026 | 29/08/2026 |
 | FIclWj8nA_g | minh muốn có tiền khi về hưu (phải coi) | 10/09/2026 |
 | AJ0oiG27K_M | Đổi tính để đổi đời | 25/09/2026 |
+| uOhwaDUQoFk | Never Average Down With SOXL (EN) + 3 slide: Never Average Down / How To Buy Gapdown / How To Sell Gapup (`YoutubeCC/20261004/`) | ~04/10/2026 |
