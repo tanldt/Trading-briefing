@@ -55,6 +55,88 @@ def fetch(ticker, period="450d", interval="1d", attempts=2, delay=45):
     return df.dropna()
 
 
+def rebuild_daily_from_intraday(ticker, period="730d", interval="1h"):
+    """Dựng lại bar daily (theo ngày ET) từ bar intraday. Trả DataFrame hoặc None."""
+    try:
+        intra = fetch(ticker, period=period, interval=interval, attempts=1)
+    except Exception:
+        return None
+    if intra is None or intra.empty:
+        return None
+    idx = intra.index.tz_convert(ET) if intra.index.tz is not None else intra.index
+    tmp = intra.copy()
+    tmp["_d"] = idx.date
+    g = tmp.groupby("_d").agg(Open=("Open", "first"), High=("High", "max"),
+                              Low=("Low", "min"), Close=("Close", "last"),
+                              Volume=("Volume", "sum"))
+    return g if not g.empty else None
+
+
+def repair_daily(ticker, daily, warnings):
+    """Vá bar daily hỏng của yfinance:
+      (a) bar phẳng O=H=L=C (thường kèm volume 0) — giá NAV thay vì giá giao dịch,
+      (b) bar "Open cũ" — giữ lại giá mở của phiên trước, nhận ra bằng Open ngoài [Low, High],
+      (c) phiên thiếu hẳn trong chuỗi daily.
+    Nguồn vá: bar 1h gộp lại theo ngày ET. SOXL.NE dính cả ba lỗi này thường xuyên;
+    SOXL US chủ yếu dính (b) ở các lần chạy ngay sau giờ mở cửa.
+    """
+    if daily is None or daily.empty:
+        return daily
+    o, h, l, c = daily["Open"], daily["High"], daily["Low"], daily["Close"]
+    flat = (o == h) & (h == l) & (l == c)
+    # "Open cũ": yfinance giữ lại giá mở của phiên trước → Open nằm ngoài [Low, High]
+    stale_open = (o > h) | (o < l)
+    bad = flat | stale_open
+    n_flat = int(flat.sum())
+    n_stale = int(stale_open.sum())
+
+    rb = rebuild_daily_from_intraday(ticker)
+    if rb is None or rb.empty:
+        if n_flat or n_stale:
+            warnings.append(f"{n_flat} bar phẳng (O=H=L=C), {n_stale} bar Open cũ — và KHÔNG dựng lại "
+                            f"được từ bar 1h: mức giá/SMA/BB/MACD của {ticker} không đáng tin")
+        return daily
+
+    tz = daily.index.tz
+    rows = {}
+    for ts, row in daily.iterrows():
+        rows[ts.date()] = [float(row["Open"]), float(row["High"]), float(row["Low"]),
+                           float(row["Close"]), float(row["Volume"])]
+    bad_dates = {ts.date() for ts, v in bad.items() if bool(v)}
+    first_day, last_day = min(rows), max(rows)
+
+    n_fixed = n_added = 0
+    for d, r in rb.iterrows():
+        if any(pd.isna(r[k]) for k in ("Open", "High", "Low", "Close")):
+            continue
+        new = [float(r["Open"]), float(r["High"]), float(r["Low"]),
+               float(r["Close"]), float(r["Volume"])]
+        if d in rows:
+            if d in bad_dates:
+                rows[d] = new
+                n_fixed += 1
+        elif first_day <= d <= last_day or d > last_day:
+            rows[d] = new
+            n_added += 1
+
+    if not (n_fixed or n_added):
+        return daily
+
+    idx = pd.to_datetime(sorted(rows))
+    if tz is not None:
+        idx = idx.tz_localize(tz)
+    out = pd.DataFrame([rows[d.date()] for d in idx], index=idx,
+                       columns=["Open", "High", "Low", "Close", "Volume"])
+    bits = []
+    if n_fixed:
+        bits.append(f"{n_fixed} bar hỏng (phẳng O=H=L=C / Open cũ)")
+    if n_added:
+        bits.append(f"{n_added} phiên thiếu")
+    warnings.append("Đã vá dữ liệu yfinance từ bar 1h: " + ", ".join(bits)
+                    + f" (gần nhất {max(rows)})")
+    return out
+
+
 def session_mode(now_et):
     """pre-market / in-market / after-close / weekend theo giờ New York."""
     if now_et.weekday() >= 5:
@@ -182,6 +264,7 @@ def analyze(ticker, capital, now_et):
     if daily.empty or len(daily) < 60:
         out["warnings"].append("Không đủ dữ liệu")
         return out
+    daily = repair_daily(ticker, daily, out["warnings"])
 
     # cắt tại consolidation/split chưa điều chỉnh (giống các script cũ)
     jumps = daily["Close"].pct_change().abs() > prof["gap_cut"]
